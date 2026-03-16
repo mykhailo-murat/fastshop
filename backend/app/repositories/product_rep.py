@@ -14,6 +14,7 @@ class ProductRep:
             select(Product).options(joinedload(Product.category))
         )
         return list(result.scalars().unique().all())
+        # can be empty
 
     def get_by_id(self, product_id: int) -> Optional[Product]:
         result = self.db.execute(
