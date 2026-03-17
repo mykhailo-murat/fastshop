@@ -1,0 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #1f2937;
+    background:
+      radial-gradient(circle at top left, rgba(201, 115, 79, 0.14), transparent 28%),
+      linear-gradient(180deg, #fffdfa 0%, #f8fafc 100%);
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  body {
+    @apply min-h-screen bg-fog text-ink antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-3xl border border-white/70 bg-white/85 shadow-card backdrop-blur;
+  }
+}
