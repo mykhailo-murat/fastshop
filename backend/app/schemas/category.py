@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, validator, ConfigDict
 
 
 class CategoryBase(BaseModel):
@@ -13,5 +13,4 @@ class CategoryCreate(CategoryBase):
 class CategoryResponse(CategoryBase):
     id: int = Field(..., description='Category id')
 
-    class Config:
-        form_attributes = True
+    model_config = ConfigDict(from_attributes=True)
