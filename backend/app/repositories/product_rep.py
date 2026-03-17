@@ -24,10 +24,10 @@ class ProductRep:
         )
         return result.scalars().first()
 
-    def get_by_category_id(self, category_id: int) -> Optional[Product]:
+    def get_by_category_id(self, category_id: int) -> List[Product]:
         result = self.db.execute(
             select(Product).options(joinedload(Product.category)).where(Product.category_id == category_id))
-        return result.scalars().first()
+        return list(result.scalars().unique().all())
 
     def create(self, product_data: ProductCreate) -> Product:
         db_product = Product(**product_data.model_dump())

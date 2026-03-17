@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from datetime import datetime
 from typing import Optional, List
 from .category import CategoryResponse
@@ -28,11 +28,9 @@ class ProductResponse(BaseModel):
     created_at: datetime
     category: CategoryResponse = Field(..., description='Product category')
 
-    class Config:
-        form_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ProductListResponse(BaseModel):
     items: List[ProductResponse]
     total: int = Field(..., description='Product total')
-    

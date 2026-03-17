@@ -16,7 +16,7 @@ class Product(Base):
     stock = Column(Integer)
     category_id = Column(Integer, ForeignKey('categories.id'), nullable=False)
     category = relationship('Category', back_populates='products')
-    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    created_at = Column(DateTime, default=datetime.utcnow)
 
     def __repr__(self):
         return f"<Product(name='{self.name}, price={self.price}, image_url={self.image_url})>')>"
