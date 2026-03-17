@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
         element: <CategoryPage />,
       },
       {
-        path: "products/:productId",
+        path: "product/:productId",
         element: <ProductPage />,
       },
       {

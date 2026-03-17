@@ -31,7 +31,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <h3 className="text-lg font-semibold leading-tight text-ink">
-          <Link to={`/products/${product.id}`} className="transition hover:text-clay">
+          <Link to={`/product/${product.id}`} className="transition hover:text-clay">
             {product.name}
           </Link>
         </h3>
@@ -51,7 +51,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <Link
-            to={`/products/${product.id}`}
+            to={`/product/${product.id}`}
             className="rounded-2xl bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-clay"
           >
             View
