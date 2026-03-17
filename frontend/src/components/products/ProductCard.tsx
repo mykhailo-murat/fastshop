@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { useCart } from "../../features/cart/CartProvider";
 import { formatDate, formatPrice } from "../../lib/format";
 import type { Product } from "../../types/catalog";
 
@@ -8,6 +9,8 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const { addItem, isCartUpdating } = useCart();
+
   return (
     <article className="surface group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3] overflow-hidden bg-sand">
@@ -50,12 +53,22 @@ export function ProductCard({ product }: ProductCardProps) {
             </p>
           </div>
 
-          <Link
-            to={`/product/${product.id}`}
-            className="rounded-2xl bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-clay"
-          >
-            View
-          </Link>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => void addItem(product.id)}
+              disabled={isCartUpdating}
+              className="rounded-2xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Add to cart
+            </button>
+            <Link
+              to={`/product/${product.id}`}
+              className="rounded-2xl bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-clay"
+            >
+              View
+            </Link>
+          </div>
         </div>
       </div>
     </article>

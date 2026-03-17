@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { Container } from "../components/ui/Container";
 import { QueryState } from "../components/ui/QueryState";
+import { useCart } from "../features/cart/CartProvider";
 import { useProductQuery } from "../hooks/useCatalogQueries";
 import { formatDate, formatPrice } from "../lib/format";
 
@@ -9,6 +10,7 @@ export function ProductPage() {
   const params = useParams<{ productId: string }>();
   const productId = Number(params.productId);
   const productQuery = useProductQuery(productId);
+  const { addItem, isCartUpdating } = useCart();
 
   if (productQuery.isLoading) {
     return (
@@ -117,6 +119,14 @@ export function ProductPage() {
             </div>
 
             <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => void addItem(product.id)}
+                disabled={isCartUpdating}
+                className="rounded-2xl border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Add to cart
+              </button>
               <Link
                 to={`/category/${product.category.id}`}
                 className="rounded-2xl bg-ink px-5 py-3 text-sm font-medium text-white transition hover:bg-clay"

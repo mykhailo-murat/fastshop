@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 
 import { AppLayout } from "./components/layout/AppLayout";
+import { CartPage } from "./pages/CartPage";
 import { CategoryPage } from "./pages/CategoryPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -18,6 +19,10 @@ export const router = createBrowserRouter([
       {
         path: "category/:categoryId",
         element: <CategoryPage />,
+      },
+      {
+        path: "cart",
+        element: <CartPage />,
       },
       {
         path: "product/:productId",
