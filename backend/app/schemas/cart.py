@@ -23,7 +23,7 @@ class CartItem(BaseModel):
     quantity: int = Field(..., gt=0, description='Quantity')
     subtotal: float = Field(..., description='Subtotal = Price * quantity')
     discount: float = Field(..., description='Discount')
-    image_url: str = Field(..., description='Image URL')
+    image_url: Optional[str] = Field(None, description='Image URL')
 
 
 class CartResponse(BaseModel):

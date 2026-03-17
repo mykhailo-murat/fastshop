@@ -44,23 +44,26 @@ class CartSer:
 
     def get_cart_details(self, cart_data: Dict[int, int]) -> CartResponse:
         if not cart_data:
-            return CartResponse(items=[], total=0.0, items_count=0)
+            return CartResponse(items=[], total=0.0, discount=0.0, items_count=0)
         products_ids = list(cart_data.keys())
         products = self.product_rep.get_multiple_by_ids(products_ids)
 
-        products_dict = {product.id for product in products}
+        products_dict = {product.id: product for product in products}
         cart_items = []
         total_price = 0.0
         total_items = 0
+        total_discount = 0.0
 
         for product_id, quantity in cart_data.items():
             if product_id in products_dict:
                 product = products_dict[product_id]
                 subtotal = product.price * quantity
                 cart_item = CartItem(product_id=product.id, name=product.name, price=product.price,
-                                     quantity=quantity, subtotal=subtotal, image_url=product.image_url)
+                                     quantity=quantity, subtotal=subtotal, discount=0.0,
+                                     image_url=product.image_url)
                 cart_items.append(cart_item)
                 total_price += subtotal
-                total_items += 1
+                total_items += quantity
 
-        return CartResponse(items=cart_items, total=round(total_price), items_count=total_items)
+        return CartResponse(items=cart_items, total=round(total_price, 2),
+                            discount=total_discount, items_count=total_items)

@@ -13,18 +13,22 @@ router = APIRouter(
 
 
 class AddToCartRequest(BaseModel):
-    product_id: str
+    product_id: int
     quantity: int
     cart: Dict[int, int] = {}
 
 
 class UpdateCartRequest(BaseModel):
-    product_id: str
+    product_id: int
     quantity: int
     cart: Dict[int, int] = {}
 
 
 class RemoveCartRequest(BaseModel):
+    cart: Dict[int, int] = {}
+
+
+class CartDetailsRequest(BaseModel):
     cart: Dict[int, int] = {}
 
 
@@ -40,6 +44,12 @@ def add(request: AddToCartRequest, db: Session = Depends(get_db)):
 def get_cart(cart_data: Dict[int, int], db: Session = Depends(get_db)):
     service = CartSer(db)
     return service.get_cart_details(cart_data)
+
+
+@router.post("/details", response_model=CartResponse, status_code=status.HTTP_200_OK)
+def get_cart_details(request: CartDetailsRequest, db: Session = Depends(get_db)):
+    service = CartSer(db)
+    return service.get_cart_details(request.cart)
 
 
 @router.put("/update", status_code=status.HTTP_200_OK)
