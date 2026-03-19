@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..services.cart_ser import CartSer
@@ -15,21 +15,21 @@ router = APIRouter(
 class AddToCartRequest(BaseModel):
     product_id: int
     quantity: int
-    cart: Dict[int, int] = {}
+    cart: Dict[int, int] = Field(default_factory=dict)
 
 
 class UpdateCartRequest(BaseModel):
     product_id: int
     quantity: int
-    cart: Dict[int, int] = {}
+    cart: Dict[int, int] = Field(default_factory=dict)
 
 
 class RemoveCartRequest(BaseModel):
-    cart: Dict[int, int] = {}
+    cart: Dict[int, int] = Field(default_factory=dict)
 
 
 class CartDetailsRequest(BaseModel):
-    cart: Dict[int, int] = {}
+    cart: Dict[int, int] = Field(default_factory=dict)
 
 
 @router.post("/add", status_code=status.HTTP_201_CREATED)

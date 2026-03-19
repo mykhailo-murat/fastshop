@@ -6,7 +6,6 @@ import {
   useState,
   type PropsWithChildren,
 } from "react";
-import { useQuery } from "@tanstack/react-query";
 
 import {
   addToCart,
@@ -28,6 +27,7 @@ const emptyCartResponse: CartResponse = {
 
 interface CartContextValue {
   cart: CartPayload;
+  itemsCount: number;
   cartDetails: CartResponse;
   isCartLoading: boolean;
   isCartUpdating: boolean;
@@ -57,24 +57,54 @@ function loadCart(): CartPayload {
 
 export function CartProvider({ children }: PropsWithChildren) {
   const [cart, setCart] = useState<CartPayload>(() => loadCart());
+  const [cartDetails, setCartDetails] = useState<CartResponse>(emptyCartResponse);
+  const [isCartLoading, setIsCartLoading] = useState(true);
   const [isCartUpdating, setIsCartUpdating] = useState(false);
 
   useEffect(() => {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
   }, [cart]);
 
-  const cartDetailsQuery = useQuery({
-    queryKey: ["cart-details", cart],
-    queryFn: () => getCartDetails(cart),
-    initialData: emptyCartResponse,
-  });
+  useEffect(() => {
+    let cancelled = false;
+
+    async function syncCartDetails() {
+      if (Object.keys(cart).length === 0) {
+        setCartDetails(emptyCartResponse);
+        setIsCartLoading(false);
+        return;
+      }
+
+      setIsCartLoading(true);
+
+      try {
+        const details = await getCartDetails(cart);
+        if (!cancelled) {
+          setCartDetails(details);
+        }
+      } catch {
+        if (!cancelled) {
+          setCartDetails(emptyCartResponse);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsCartLoading(false);
+        }
+      }
+    }
+
+    void syncCartDetails();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cart]);
 
   async function addItem(productId: number, quantity = 1) {
     setIsCartUpdating(true);
     try {
       const response = await addToCart(cart, productId, quantity);
       setCart(response.cart);
-      await cartDetailsQuery.refetch();
     } finally {
       setIsCartUpdating(false);
     }
@@ -90,7 +120,6 @@ export function CartProvider({ children }: PropsWithChildren) {
     try {
       const response = await updateCartItem(cart, productId, quantity);
       setCart(response.cart);
-      await cartDetailsQuery.refetch();
     } finally {
       setIsCartUpdating(false);
     }
@@ -101,7 +130,6 @@ export function CartProvider({ children }: PropsWithChildren) {
     try {
       const response = await removeCartItem(cart, productId);
       setCart(response.cart);
-      await cartDetailsQuery.refetch();
     } finally {
       setIsCartUpdating(false);
     }
@@ -110,14 +138,18 @@ export function CartProvider({ children }: PropsWithChildren) {
   const value = useMemo<CartContextValue>(
     () => ({
       cart,
-      cartDetails: cartDetailsQuery.data ?? emptyCartResponse,
-      isCartLoading: cartDetailsQuery.isLoading,
+      itemsCount: Object.values(cart).reduce(
+        (total, quantity) => total + quantity,
+        0,
+      ),
+      cartDetails,
+      isCartLoading,
       isCartUpdating,
       addItem,
       updateItem,
       removeItem,
     }),
-    [cart, cartDetailsQuery.data, cartDetailsQuery.isLoading, isCartUpdating],
+    [cart, cartDetails, isCartLoading, isCartUpdating],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

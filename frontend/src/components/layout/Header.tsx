@@ -10,7 +10,7 @@ const navItems = [
 ];
 
 export function Header() {
-  const { cartDetails } = useCart();
+  const { itemsCount } = useCart();
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/60 bg-fog/85 backdrop-blur">
@@ -46,7 +46,7 @@ export function Header() {
           >
             Cart
             <span className="ml-3 inline-flex min-w-7 items-center justify-center rounded-full bg-ink px-2 py-1 text-xs font-semibold text-white">
-              {cartDetails.items_count}
+              {itemsCount}
             </span>
           </NavLink>
         </div>
