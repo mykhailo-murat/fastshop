@@ -1,0 +1,10 @@
+# Merge this block into your global Codex config:
+#   C:\Users\marte\.codex\config.toml
+#
+# Official Context7 install reference:
+#   https://context7.com/docs/installation
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+http_headers = { "CONTEXT7_API_KEY" = "YOUR_API_KEY" }
+
