@@ -5,5 +5,27 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
+    proxy: {
+      "/api": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
+      "/products": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
+      "/cart": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
+      "/static": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
+      "/health": {
+        target: "http://backend:8000",
+        changeOrigin: true,
+      },
+    },
   },
 });
